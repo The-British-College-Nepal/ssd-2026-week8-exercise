@@ -1,3 +1,4 @@
+
 package sorting;
 
 import java.util.ArrayList;
@@ -8,8 +9,8 @@ import java.util.List;
 /**
  * Census class managing a list of {@link Person} instances.
  *
- * Task 1 (Issue #1): Complete addPerson, removePerson, countPeople, countMales, countFemales.
- * Task 2 (Issue #2): Complete sortOnAge, sortOnHeight, sortOnGender using Comparators.
+ * Task 1 (Issue #1): Collection and counting methods.
+ * Task 2 (Issue #2): Sorting methods using Comparators.
  *
  * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
  */
@@ -17,54 +18,110 @@ public class Census {
 
     private final List<Person> people = new ArrayList<>();
 
+    /**
+     * Adds a person to the census if the person is not null.
+     *
+     * @param person the person to add
+     */
     public void addPerson(Person person) {
-        // TODO (Issue #1): Add person if non-null
+        if (person != null) {
+            people.add(person);
+        }
     }
 
+    /**
+     * Removes a person from the census.
+     *
+     * @param person the person to remove
+     * @return true if the person was removed, otherwise false
+     */
     public boolean removePerson(Person person) {
-        // TODO (Issue #1): Remove person and return result
-        return false;
+        return people.remove(person);
     }
 
+    /**
+     * Returns an unmodifiable view of the people list.
+     *
+     * @return unmodifiable list of people
+     */
     public List<Person> getPeople() {
         return Collections.unmodifiableList(people);
     }
 
+    /**
+     * Counts the total number of people.
+     *
+     * @return total number of people
+     */
     public int countPeople() {
-        // TODO (Issue #1): Return total count
-        return 0;
+        return people.size();
     }
 
+    /**
+     * Counts all male people.
+     *
+     * @return number of males
+     */
     public int countMales() {
-        // TODO (Issue #1): Count people where person.isMale() is true
-        return 0;
+        int count = 0;
+
+        for (Person person : people) {
+            if (person.isMale()) {
+                count++;
+            }
+        }
+
+        return count;
     }
 
+    /**
+     * Counts all female people.
+     *
+     * @return number of females
+     */
     public int countFemales() {
-        // TODO (Issue #1): Return countPeople() - countMales()
-        return 0;
+        return countPeople() - countMales();
     }
 
+    /**
+     * Sorts people by age in ascending order.
+     */
     public void sortOnAge() {
-        // TODO (Issue #2): Sort 'people' in ascending order of age using Comparator / lambda
+        people.sort(Comparator.comparingInt(Person::getAge));
     }
 
+    /**
+     * Sorts people by height in ascending order.
+     */
     public void sortOnHeight() {
-        // TODO (Issue #2): Sort 'people' in ascending order of height using Comparator / lambda
+        people.sort(Comparator.comparingDouble(Person::getHeight));
     }
 
+    /**
+     * Sorts people by gender using Boolean comparison.
+     */
     public void sortOnGender() {
-        // TODO (Issue #2): Sort 'people' by gender using Boolean.compare(p1.isMale(), p2.isMale())
+        people.sort((p1, p2) ->
+                Boolean.compare(p1.isMale(), p2.isMale()));
     }
 
+    /**
+     * Returns a formatted representation of the census.
+     *
+     * @return census details
+     */
     @Override
     public String toString() {
         StringBuilder buffer = new StringBuilder();
+
         buffer.append("People in census\n----------------\n");
+
         for (Person person : people) {
             buffer.append(person).append("\n");
         }
+
         buffer.append("----------------\n");
+
         return buffer.toString();
     }
 }

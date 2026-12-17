@@ -1,3 +1,4 @@
+
 package sorting;
 
 /**
@@ -43,6 +44,7 @@ public class Person {
 
     @Override
     public String toString() {
-        return "Height: " + height + "cm, age: " + age + " years, " + (isMale ? "male" : "female");
+        return "Height: " + height + "cm, age: " + age
+                + " years, " + (isMale ? "male" : "female");
     }
 }
